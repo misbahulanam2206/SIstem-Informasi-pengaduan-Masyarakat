@@ -1,0 +1,26 @@
+:root {
+  /* Identitas Warna Pemkot & Diskominfo Depok */
+  --depok-navy: #0F2C59;
+  --depok-navy-dark: #071931;
+  --depok-navy-hover: #0a1f40;
+  --depok-gold: #FFD700;
+  
+  --diskominfo-cyan: #00A8E8;
+  --diskominfo-cyan-hover: #0093cc;
+  --diskominfo-blue-light: #E6F4FA;
+  --diskominfo-accent: #0284C7;
+}
+
+/* Custom Utilities untuk kemudahan styling */
+.bg-depok-navy { background-color: var(--depok-navy); }
+.bg-depok-navy-dark { background-color: var(--depok-navy-dark); }
+.bg-diskominfo-cyan { background-color: var(--diskominfo-cyan); }
+.bg-diskominfo-light { background-color: var(--diskominfo-blue-light); }
+
+.text-depok-navy { color: var(--depok-navy); }
+.text-depok-gold { color: var(--depok-gold); }
+.text-diskominfo-cyan { color: var(--diskominfo-cyan); }
+.text-diskominfo-accent { color: var(--diskominfo-accent); }
+
+.border-depok-gold { border-color: var(--depok-gold); }
+.border-diskominfo-cyan { border-color: var(--diskominfo-cyan); }

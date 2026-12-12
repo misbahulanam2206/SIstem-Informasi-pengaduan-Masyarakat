@@ -1,0 +1,198 @@
+.sidebar-portal,
+.sidebar-portal *,
+.sidebar-portal *::before,
+.sidebar-portal *::after {
+  box-sizing: border-box;
+}
+
+.sidebar-portal {
+  --sb-red: #b91c1c;
+  --sb-red-dark: #991b1b;
+  --sb-red-accent: #dc2626;
+  --sb-red-soft: #fef2f2;
+  --sb-red-soft-hover: #fee2e2;
+  --sb-red-border: #fecaca;
+  --sb-red-ring: rgba(185, 28, 28, 0.24);
+
+  --sb-bg: #ffffff;
+  --sb-text: #2a0a0a;
+  --sb-muted: #6b3b3b;
+  --sb-label: #9e6b6b;
+  --sb-border: #f3c6c6;
+  --sb-nav-text: #4c2323;
+
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  border-right: 1px solid var(--sb-border);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 30;
+  pointer-events: auto;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sidebar-portal.theme-dark {
+  --sb-red: #ef4444;
+  --sb-red-dark: #dc2626;
+  --sb-red-accent: #f87171;
+  --sb-red-soft: rgba(239, 68, 68, 0.14);
+  --sb-red-soft-hover: rgba(239, 68, 68, 0.24);
+  --sb-red-border: rgba(248, 113, 113, 0.28);
+  --sb-red-ring: rgba(248, 113, 113, 0.34);
+
+  --sb-bg: #18090b;
+  --sb-text: #fff1f2;
+  --sb-muted: #cfa5a9;
+  --sb-label: #a6787d;
+  --sb-border: #471d22;
+  --sb-nav-text: #e6c2c6;
+}
+
+.sidebar-portal button {
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.sidebar-portal button:focus-visible {
+  outline: 3px solid var(--sb-red-ring);
+  outline-offset: 2px;
+}
+
+.sidebar-portal__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 0 8px 18px;
+  border-bottom: 1px solid var(--sb-border);
+}
+
+.sidebar-portal__brand-text {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--sb-red);
+  line-height: 1.3;
+}
+
+.sidebar-portal__brand-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--sb-muted);
+}
+
+.sidebar-portal__section-label {
+  padding: 0 12px;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--sb-label);
+}
+
+.sidebar-portal__section-label--role {
+  margin-bottom: 6px;
+}
+
+.sidebar-portal__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 31;
+  pointer-events: auto;
+}
+
+.sidebar-portal__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sb-nav-text);
+  text-align: left;
+  position: relative;
+  z-index: 31;
+  pointer-events: auto;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.sidebar-portal__item:hover {
+  background: var(--sb-red-soft);
+  color: var(--sb-red);
+  border-color: var(--sb-red-border);
+}
+
+.sidebar-portal__item.is-active {
+  background: linear-gradient(135deg, var(--sb-red), var(--sb-red-accent));
+  color: #ffffff;
+  font-weight: 700;
+  border-color: var(--sb-red-dark);
+  box-shadow: 0 6px 16px rgba(185, 28, 28, 0.24);
+}
+
+.sidebar-portal__footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--sb-border);
+  position: relative;
+  z-index: 31;
+  pointer-events: auto;
+}
+
+.sidebar-portal__logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 9px;
+  border: 1px solid var(--sb-red-border);
+  background: var(--sb-red-soft);
+  color: var(--sb-red);
+  text-align: left;
+  position: relative;
+  z-index: 31;
+  pointer-events: auto;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.sidebar-portal__logout:hover {
+  background: var(--sb-red);
+  border-color: var(--sb-red-dark);
+  color: #ffffff;
+}
+
+.sidebar-portal__copyright {
+  padding: 0 10px 4px;
+  color: var(--sb-label);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 820px) {
+  .sidebar-portal {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--sb-border);
+  }
+}

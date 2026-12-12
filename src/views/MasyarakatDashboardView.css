@@ -1,0 +1,895 @@
+/* =====================================================
+   DASHBOARD MASYARAKAT - SI PENGMAS
+   Letakkan di: src/views/MasyarakatDashboardView.css
+===================================================== */
+
+.mas-dashboard {
+  --mas-primary: #0284c7;
+  --mas-primary-dark: #0369a1;
+  --mas-primary-soft: #e0f2fe;
+  --mas-text: #0f294a;
+  --mas-muted: #526782;
+  --mas-border: #dbeafe;
+  --mas-bg: #f4f9ff;
+  --mas-surface: #ffffff;
+  --mas-surface-alt: #f0f7ff;
+  --mas-card: #ffffff;
+  --mas-radius: 18px;
+  --mas-shadow: 0 4px 16px rgba(2, 132, 199, 0.06),
+    0 1px 4px rgba(15, 41, 74, 0.04);
+
+  display: flex;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 6%, rgba(125, 211, 252, 0.24), transparent 36%),
+    radial-gradient(circle at 90% 18%, rgba(186, 230, 253, 0.28), transparent 40%),
+    var(--mas-bg);
+  color: var(--mas-text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mas-dashboard.mas-dark,
+.mas-dashboard[data-theme="dark"] {
+  --mas-primary: #38bdf8;
+  --mas-primary-dark: #0284c7;
+  --mas-primary-soft: rgba(56, 189, 248, 0.16);
+  --mas-text: #f1f7ff;
+  --mas-muted: #94a3b8;
+  --mas-border: #1e293b;
+  --mas-bg: #0b1324;
+  --mas-surface: #111c33;
+  --mas-surface-alt: #162442;
+  --mas-card: #111c33;
+  --mas-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  background: var(--mas-bg);
+}
+
+.mas-dashboard *,
+.mas-dashboard *::before,
+.mas-dashboard *::after {
+  box-sizing: border-box;
+}
+
+.mas-dashboard-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mas-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.mas-dashboard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 18px 28px;
+  border-top: 1px solid var(--mas-border);
+  background: var(--mas-surface);
+  color: var(--mas-muted);
+  font-size: 13px;
+}
+
+.mas-dashboard-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- ALERT ---------- */
+
+.mas-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mas-alert-error {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+}
+
+.mas-alert-success {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+/* ---------- WELCOME BANNER ---------- */
+
+.mas-welcome-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 36px 40px;
+  margin-bottom: 32px;
+  border-radius: 24px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 58%, #38bdf8 100%);
+  box-shadow: 0 14px 32px rgba(2, 132, 199, 0.24);
+  overflow: hidden;
+}
+
+.mas-welcome-content {
+  max-width: 580px;
+}
+
+.mas-welcome-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.mas-welcome-content h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.mas-welcome-content p {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.mas-banner-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0369a1;
+  font-size: 14.5px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(3, 105, 161, 0.18);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mas-banner-button:hover {
+  background: #f0f9ff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(3, 105, 161, 0.24);
+}
+
+.mas-welcome-illustration {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.mas-illustration-circle {
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.36);
+}
+
+.mas-illustration-check {
+  position: absolute;
+  right: 4px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 3px solid #ffffff;
+}
+
+/* ---------- SECTION HEADING ---------- */
+
+.mas-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.mas-quick-heading,
+.mas-latest-heading {
+  margin-top: 34px;
+}
+
+.mas-section-eyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mas-primary-soft);
+  color: var(--mas-primary-dark);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.mas-dashboard.mas-dark .mas-section-eyebrow,
+.mas-dashboard[data-theme="dark"] .mas-section-eyebrow {
+  color: #7dd3fc;
+}
+
+.mas-section-heading h2,
+.mas-panel-heading h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--mas-text);
+}
+
+.mas-section-heading p,
+.mas-panel-heading p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--mas-muted);
+}
+
+.mas-refresh-link,
+.mas-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--mas-primary-dark);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.06);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.mas-refresh-link:hover,
+.mas-text-link:hover {
+  background: var(--mas-primary-soft);
+  border-color: #7dd3fc;
+}
+
+/* ---------- STAT CARDS ---------- */
+
+.mas-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.mas-stat-card {
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--mas-border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--mas-radius);
+  background: linear-gradient(180deg, var(--mas-surface) 0%, var(--mas-surface-alt) 100%);
+  box-shadow: var(--mas-shadow);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.mas-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: #7dd3fc;
+  box-shadow: 0 12px 24px rgba(2, 132, 199, 0.12);
+}
+
+.mas-stat-card.blue {
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+}
+.mas-stat-card.gray {
+  --accent: #0ea5e9;
+  --accent-soft: #f0f9ff;
+}
+.mas-stat-card.orange {
+  --accent: #f59e0b;
+  --accent-soft: #fef3c7;
+}
+.mas-stat-card.cyan {
+  --accent: #06b6d4;
+  --accent-soft: #cffafe;
+}
+.mas-stat-card.green {
+  --accent: #10b981;
+  --accent-soft: #d1fae5;
+}
+
+.mas-stat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--mas-muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.mas-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.mas-stat-card strong {
+  font-size: 32px;
+  line-height: 1;
+  color: var(--mas-text);
+}
+
+.mas-stat-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+/* ---------- QUICK ACCESS ---------- */
+
+.mas-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.mas-quick-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--mas-border);
+  border-radius: var(--mas-radius);
+  background: var(--mas-card);
+  box-shadow: var(--mas-shadow);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.mas-quick-card:hover {
+  transform: translateY(-3px);
+  border-color: #7dd3fc;
+}
+
+.mas-quick-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.mas-quick-icon.blue {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+.mas-quick-icon.cyan {
+  background: #cffafe;
+  color: #0891b2;
+}
+.mas-quick-icon.green {
+  background: #d1fae5;
+  color: #059669;
+}
+.mas-quick-icon.orange {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.mas-quick-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mas-quick-text strong {
+  font-size: 14.5px;
+  color: var(--mas-text);
+}
+
+.mas-quick-text small {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--mas-muted);
+}
+
+.mas-quick-arrow {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.mas-quick-card:hover .mas-quick-arrow {
+  color: var(--mas-primary);
+}
+
+/* ---------- PANEL ---------- */
+
+.mas-panel {
+  border: 1px solid var(--mas-border);
+  border-radius: var(--mas-radius);
+  background: var(--mas-card);
+  box-shadow: var(--mas-shadow);
+  overflow: hidden;
+}
+
+.mas-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  background: linear-gradient(180deg, var(--mas-surface-alt) 0%, var(--mas-surface) 100%);
+  border-bottom: 1px solid var(--mas-border);
+}
+
+.mas-history-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mas-history-controls select {
+  padding: 9px 12px;
+  border: 1px solid var(--mas-border);
+  border-radius: 10px;
+  background: var(--mas-surface);
+  color: var(--mas-text);
+  font-family: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.mas-icon-button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--mas-border);
+  border-radius: 10px;
+  background: var(--mas-surface);
+  color: var(--mas-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mas-icon-button:hover:not(:disabled) {
+  background: var(--mas-primary-soft);
+  color: var(--mas-primary-dark);
+}
+
+.mas-icon-button:disabled,
+.mas-primary-button:disabled,
+.mas-secondary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mas-primary-button,
+.mas-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.mas-primary-button {
+  border: 0;
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.22);
+}
+
+.mas-primary-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0369a1, #0284c7);
+  transform: translateY(-1px);
+}
+
+.mas-secondary-button {
+  border: 1px solid var(--mas-border);
+  background: var(--mas-surface);
+  color: var(--mas-text);
+}
+
+.mas-secondary-button:hover:not(:disabled) {
+  background: var(--mas-surface-alt);
+}
+
+/* ---------- TABLE ---------- */
+
+.mas-table-wrapper {
+  overflow-x: auto;
+}
+
+.mas-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.mas-table th {
+  padding: 13px 20px;
+  background: var(--mas-surface-alt);
+  color: var(--mas-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mas-table td {
+  padding: 16px 20px;
+  border-top: 1px solid var(--mas-border);
+  vertical-align: top;
+}
+
+.mas-table tbody tr:hover {
+  background: var(--mas-surface-alt);
+}
+
+.mas-table td strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.mas-table-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mas-muted);
+  font-size: 12.5px;
+}
+
+.mas-table-footer {
+  padding: 14px 24px;
+  border-top: 1px solid var(--mas-border);
+  background: var(--mas-surface-alt);
+  color: var(--mas-muted);
+  font-size: 13px;
+}
+
+/* ---------- STATUS BADGE ---------- */
+
+.mas-status {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mas-status-menunggu {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.mas-status-diproses {
+  background: #fef3c7;
+  color: #b45309;
+}
+.mas-status-ditugaskan {
+  background: #cffafe;
+  color: #0e7490;
+}
+.mas-status-selesai {
+  background: #d1fae5;
+  color: #047857;
+}
+.mas-status-ditolak {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+/* ---------- EMPTY STATE ---------- */
+
+.mas-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 52px 24px;
+  text-align: center;
+  color: var(--mas-muted);
+}
+
+.mas-empty h3 {
+  margin: 0;
+  color: var(--mas-text);
+  font-size: 17px;
+}
+
+.mas-empty p {
+  max-width: 380px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.mas-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--mas-primary-soft);
+  color: var(--mas-primary-dark);
+}
+
+.mas-spin {
+  animation: mas-spin 0.9s linear infinite;
+}
+
+@keyframes mas-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- FORM ---------- */
+
+.mas-form-panel form {
+  padding: 24px;
+}
+
+.mas-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.mas-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mas-form-full {
+  grid-column: 1 / -1;
+}
+
+.mas-form-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--mas-text);
+}
+
+.mas-form-group input,
+.mas-form-group select,
+.mas-form-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  background: var(--mas-surface);
+  color: var(--mas-text);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mas-dashboard.mas-dark .mas-form-group input,
+.mas-dashboard.mas-dark .mas-form-group select,
+.mas-dashboard.mas-dark .mas-form-group textarea,
+.mas-dashboard[data-theme="dark"] .mas-form-group input,
+.mas-dashboard[data-theme="dark"] .mas-form-group select,
+.mas-dashboard[data-theme="dark"] .mas-form-group textarea {
+  border-color: var(--mas-border);
+}
+
+.mas-form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.mas-form-group input:focus,
+.mas-form-group select:focus,
+.mas-form-group textarea:focus {
+  outline: none;
+  border-color: var(--mas-primary);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+}
+
+.mas-character-count {
+  align-self: flex-end;
+  color: var(--mas-muted);
+  font-size: 12px;
+}
+
+.mas-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--mas-border);
+}
+
+/* ---------- PROFILE ---------- */
+
+.mas-profile {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+}
+
+.mas-profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.22);
+}
+
+.mas-profile-info h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.mas-profile-info span {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--mas-primary-soft);
+  color: var(--mas-primary-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mas-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 0 24px 28px;
+}
+
+.mas-profile-grid label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--mas-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.mas-profile-grid p {
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--mas-border);
+  border-radius: 10px;
+  background: var(--mas-surface-alt);
+  font-size: 14.5px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1200px) {
+  .mas-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mas-quick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .mas-main {
+    padding: 18px 16px;
+  }
+
+  .mas-welcome-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px 22px;
+  }
+
+  .mas-welcome-content h1 {
+    font-size: 24px;
+  }
+
+  .mas-welcome-illustration {
+    display: none;
+  }
+
+  .mas-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mas-quick-grid,
+  .mas-form-grid,
+  .mas-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mas-panel-heading,
+  .mas-section-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mas-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .mas-form-actions button {
+    width: 100%;
+  }
+
+  .mas-dashboard-footer {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mas-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

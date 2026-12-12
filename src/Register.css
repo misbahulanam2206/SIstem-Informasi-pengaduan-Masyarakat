@@ -1,0 +1,225 @@
+
+/* =========================================
+   SI PENGMAS - REGISTER PAGE
+   Tema Biru Putih
+========================================= */
+
+.register-page {
+  min-height: 100vh;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eff6ff;
+  font-family: Arial, sans-serif;
+}
+
+.register-wrapper {
+  width: 100%;
+  max-width: 1050px;
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 15px 45px rgba(30, 64, 175, .12);
+}
+
+.register-info {
+  padding: 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+  background: linear-gradient(145deg, #1e40af, #2563eb, #0ea5e9);
+}
+
+.register-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.register-logo-icon {
+  font-size: 28px;
+}
+
+.register-info-content {
+  margin: 50px 0;
+}
+
+.register-label {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.register-info h2 {
+  font-size: 32px;
+  line-height: 1.4;
+}
+
+.register-benefits {
+  display: grid;
+  gap: 20px;
+}
+
+.register-benefit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.benefit-icon {
+  font-size: 22px;
+}
+
+.register-info-footer {
+  font-size: 12px;
+  opacity: .8;
+}
+
+.register-card {
+  padding: 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fff;
+}
+
+.register-back {
+  margin-bottom: 25px;
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  cursor: pointer;
+  text-align: left;
+}
+
+.register-heading {
+  margin-bottom: 25px;
+  color: #1e3a8a;
+}
+
+.register-heading-icon {
+  font-size: 25px;
+}
+
+.register-error {
+  margin-bottom: 15px;
+  padding: 12px;
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 9px;
+}
+
+.register-success {
+  margin-bottom: 15px;
+  padding: 12px;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.register-form {
+  display: grid;
+  gap: 16px;
+}
+
+.register-field {
+  display: grid;
+  gap: 7px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.register-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+}
+
+.register-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.register-hint {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.register-submit {
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  color: #fff;
+  background: #2563eb;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.register-submit:hover {
+  background: #1d4ed8;
+}
+
+.register-login {
+  margin-top: 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.register-login button {
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.register-security {
+  margin-top: 20px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+@media (max-width: 768px) {
+  .register-page {
+    padding: 12px;
+  }
+
+  .register-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .register-info {
+    padding: 25px;
+  }
+
+  .register-info-content {
+    margin: 25px 0;
+  }
+
+  .register-info h2 {
+    font-size: 25px;
+  }
+
+  .register-card {
+    padding: 28px 22px;
+  }
+}

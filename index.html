@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Pengaduan Masyarakat Kota Depok</title>
+    
+    <!-- 1. CDN TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. LEAFLET CSS & JS (OPENSTREETMAP) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- 3. KONFIGURASI WARNA BIRU DEPOK & DISKOMINFO -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              depok: {
+                navy: '#0F2C59',
+                dark: '#071931',
+                gold: '#FFD700',
+              },
+              diskominfo: {
+                cyan: '#00A8E8',
+                accent: '#0284C7',
+                light: '#E6F4FA',
+              }
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

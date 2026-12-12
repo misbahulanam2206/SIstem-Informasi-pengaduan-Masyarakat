@@ -1,0 +1,309 @@
+/* RESET & GLOBAL STYLES */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+/* NAVBAR */
+header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-top-bar {
+  height: 4px;
+  width: 100%;
+  background-color: #FFD700; /* Kuning Emas Depok */
+}
+
+.navbar-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Container untuk Foto / Logo Depok di Kiri Atas */
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 16px;
+  color: #0F2C59; /* Biru Utama Pemkot Depok */
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: #00A8E8; /* Biru Diskominfo */
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover, 
+.nav-links a.active {
+  color: #0F2C59;
+}
+
+.nav-links a.active {
+  border-bottom: 2px solid #00A8E8;
+  padding-bottom: 4px;
+}
+
+/* BUTTONS */
+.btn-group {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-login {
+  padding: 8px 20px;
+  border: 1px solid #0F2C59;
+  color: #0F2C59;
+  background: transparent;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-login:hover {
+  background-color: #f1f5f9;
+}
+
+.btn-register {
+  padding: 8px 20px;
+  background-color: #0F2C59; /* Biru Pemkot */
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(15, 44, 89, 0.2);
+  transition: background-color 0.2s;
+}
+
+.btn-register:hover {
+  background-color: #071931;
+}
+
+.btn-primary-hero {
+  padding: 14px 24px;
+  background-color: #0F2C59;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 12px;
+  border: none;
+  border-bottom: 3px solid #FFD700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn-primary-hero:hover {
+  background-color: #071931;
+}
+
+.btn-secondary-hero {
+  padding: 14px 24px;
+  background-color: #ffffff;
+  border: 1px solid #00A8E8;
+  color: #0284C7;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn-secondary-hero:hover {
+  background-color: #E6F4FA;
+}
+
+/* HERO SECTION */
+.hero-section {
+  background-color: #ffffff;
+  padding: 48px 24px 80px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.badge-diskominfo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #E6F4FA; /* Biru Light Diskominfo */
+  border: 1px solid rgba(0, 168, 232, 0.3);
+  padding: 6px 12px;
+  border-radius: 9999px;
+  color: #0284C7;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #00A8E8;
+}
+
+.hero-title {
+  font-size: 44px;
+  font-weight: 800;
+  color: #0F2C59;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.hero-desc {
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.hero-image-container {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  border: 4px solid #ffffff;
+  background-color: #e2e8f0;
+}
+
+.hero-image-container img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+}
+
+/* FEATURES SECTION */
+.features-section {
+  background-color: #f8fafc;
+  padding: 48px 24px;
+}
+
+.features-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: border-color 0.2s;
+}
+
+.feature-card:hover {
+  border-color: #00A8E8;
+}
+
+.feature-icon-box {
+  padding: 12px;
+  background-color: #E6F4FA;
+  color: #00A8E8;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-title {
+  font-weight: 800;
+  font-size: 14px;
+  color: #0F2C59;
+  margin-bottom: 4px;
+}
+
+.feature-desc {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* RESPONSIVE DESKTOP TO MOBILE */
+@media (max-width: 768px) {
+  .hero-container, 
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-links {
+    display: none;
+  }
+}
