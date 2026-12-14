@@ -22,8 +22,6 @@ import {
   User,
   ChevronRight,
   ShieldCheck,
-  Sun,
-  Moon,
   MessageCircle,
 } from "lucide-react";
 
@@ -864,42 +862,11 @@ function MasyarakatDashboardView() {
           title={PAGE_TITLES[activePage] || "Dashboard Masyarakat"}
           user={user}
           onLogout={handleLogout}
+          theme={darkMode ? "dark" : "light"}
+          onToggleTheme={toggleTheme}
         />
 
         <main className="mas-main">
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "flex-end",
-              marginBottom: "14px",
-            }}
-          >
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={
-                darkMode ? "Aktifkan mode terang" : "Aktifkan mode gelap"
-              }
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "8px 14px",
-                borderRadius: "10px",
-                border: "1px solid var(--mas-border)",
-                background: "var(--mas-surface)",
-                color: darkMode ? "#fbbf24" : "var(--mas-text)",
-                fontSize: "12.5px",
-                fontWeight: 700,
-                cursor: "pointer",
-                transition: "all 0.2s ease",
-              }}
-            >
-              {darkMode ? <Sun size={15} /> : <Moon size={15} />}
-              <span>{darkMode ? "Mode Terang" : "Mode Gelap"}</span>
-            </button>
-          </div>
-
           {(error || success) && (
             <div
               className={`mas-alert ${
