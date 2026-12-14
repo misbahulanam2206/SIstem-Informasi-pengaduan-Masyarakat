@@ -1,25 +1,26 @@
-# Rachma Laundry Management System
+# Proyek Akhir MBKM: Sistem Informasi Pengaduan Masyarakat (SI-PENGMAS)
 
-Aplikasi web manajemen operasional laundry berbasis **full-stack** yang dirancang untuk mempermudah pengelolaan pesanan cuci, pelacakan status cucian, serta pemantauan transaksi harian secara terstruktur dan efisien.
+Aplikasi web manajemen pengaduan publik berbasis **full-stack** yang dikembangkan sebagai proyek akhir program MBKM di **Dinas Komunikasi dan Informatika (Diskominfo) Kota Depok**, dirancang untuk mempermudah penyampaian aspirasi/keluhan warga, pelacakan status laporan secara *real-time*, serta verifikasi dan pengelolaan tindak lanjut aduan secara terstruktur dan transparan.
 
 ## Fitur Utama
 
-- **Dashboard Berbasis Peran:**
-  - **Pelanggan:** Melihat daftar layanan/paket laundry, membuat pesanan baru, serta memantau status cucian secara *real-time* (misalnya: Antrean/Diterima, Sedang Diproses/Dicuci/Disetrika, Siap Diambil, hingga Selesai).
-  - **Kasir:** Mencatat transaksi masuk, menghitung biaya berdasarkan berat/paket, memperbarui status progres cucian, serta mencetak/melihat ringkasan nota pesanan.
-  - **Admin:** Mengelola data layanan/harga, memantau rekapitulasi pesanan dan pemasukan, serta mengatur data pengguna dan operasional laundry.
-- **Manajemen Pesanan & Status:** Alur pembaruan status yang jelas agar pelanggan dan staf mengetahui posisi cucian setiap saat.
+- **Dashboard & Akses Berbasis Peran:**
+  - **Masyarakat (Pelapor):** Melihat kategori layanan/pengaduan, mengajukan laporan baru lengkap dengan detail kronologis, lokasi, dan bukti lampiran, serta memantau progres penanganan secara *real-time* (misalnya: Menunggu Verifikasi, Diproses/Ditindaklanjuti, Selesai, atau Ditolak).
+  - **Petugas / Admin:** Meninjau dan memverifikasi laporan masuk, memperbarui status progres penanganan, meneruskan/mendisposisikan tindak lanjut, serta memantau rekapitulasi data aduan.
+  - **Pimpinan / Pengelola:** Memantau ringkasan statistik, kategori laporan terbanyak, serta rekapitulasi evaluasi penanganan pengaduan.
+- **Manajemen Aduan & Pelacakan Status:** Alur pembaruan status yang jelas agar masyarakat dan petugas dapat memantau posisi laporan setiap saat.
 - **Antarmuka Responsif:** Tampilan modern menggunakan Tailwind CSS sehingga nyaman diakses baik lewat laptop maupun layar HP.
 
 ## Teknologi yang Digunakan
 
 - **Frontend:** React.js, Vite, Tailwind CSS
 - **Backend:** Node.js, Express.js
-- **Database:** MySQL
+- **Database:** PostgreSQL / MySQL
 
 ## Cara Menjalankan Proyek Secara Lokal
 
 ### 1. Clone Repository
 
-git clone <URL_REPOSITORY_RACHMA_LAUNDRY>
-cd <NAMA_FOLDER_PROYEK>
+```bash
+git clone [https://github.com/misbahulanam2206/SIstem-Informasi-pengaduan-Masyarakat.git](https://github.com/misbahulanam2206/SIstem-Informasi-pengaduan-Masyarakat.git)
+cd SIstem-Informasi-pengaduan-Masyarakat
