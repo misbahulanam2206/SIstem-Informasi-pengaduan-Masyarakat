@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Menu,
@@ -23,8 +23,6 @@ import {
 import LOGO_DEPOK from '../assets/depok.png';
 import BALAI_KOTA from '../assets/balaikota-depok.png';
 import './PublicHomeView.css';
-import './PublicHomeView.animations.css';
-import useScrollReveal from './useScrollReveal';
 
 const SERVICES = [
   {
@@ -89,9 +87,6 @@ const NAV_ITEMS = [
 
 export default function PublicHomeView({ onViewChange }) {
   const navigate = useNavigate();
-
-  const rootRef = useRef(null);
-  useScrollReveal(rootRef);
 
   const [mobileMenu, setMobileMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -178,10 +173,7 @@ export default function PublicHomeView({ onViewChange }) {
   };
 
   return (
-    <div
-      ref={rootRef}
-      className={`public-home ${darkMode ? 'theme-dark' : 'theme-light'}`}
-    >
+    <div className={`public-home ${darkMode ? 'theme-dark' : 'theme-light'}`}>
       {/* NAVBAR */}
       <header className={`public-navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
         <div className="navbar-container">
