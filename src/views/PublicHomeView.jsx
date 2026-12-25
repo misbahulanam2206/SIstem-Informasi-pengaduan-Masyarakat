@@ -115,14 +115,12 @@ export default function PublicHomeView({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsFooterVisible(true);
-            observer.disconnect();
-          }
-        });
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsFooterVisible(true);
+          observer.disconnect();
+        }
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
 
     observer.observe(target);
@@ -580,7 +578,7 @@ export default function PublicHomeView({
       {/* FOOTER */}
       <footer
         ref={footerRef}
-        className={`public-footer ${isFooterVisible ? "is-visible" : ""}`}
+        className={`public-footer${isFooterVisible ? " is-visible" : ""}`}
       >
         <div className="footer-container">
           <div className="footer-main">
