@@ -1,203 +1,193 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from "react";
 import {
-  Menu,
-  X,
+  ArrowDown,
   ArrowRight,
-  ChevronDown,
-  FileText,
-  Clock,
-  CheckCircle2,
-  Users,
-  MapPin,
-  ClipboardList,
-  LogIn,
-  Sun,
-  Moon,
-  ShieldCheck,
   Building2,
-  Sparkles,
-  LayoutDashboard,
-} from 'lucide-react';
-
-import LOGO_DEPOK from '../assets/depok.png';
-import BALAI_KOTA from '../assets/balaikota-depok.png';
-import './PublicHomeView.css';
+  CheckCircle2,
+  ClipboardCheck,
+  Clock,
+  FileText,
+  LogIn,
+  MapPin,
+  Menu,
+  Moon,
+  Search,
+  ShieldCheck,
+  Sun,
+  UserPlus,
+  X,
+} from "lucide-react";
+import "./PublicHomeView.css";
 
 const SERVICES = [
   {
-    icon: FileText,
-    tone: 'service-red',
-    number: '01',
-    title: 'Pengaduan Online',
-    description:
-      'Sampaikan laporan dan pengaduan masyarakat secara online dengan detail lokasi dan kronologi yang terstruktur.',
-  },
-  {
-    icon: Clock,
-    tone: 'service-blue',
-    number: '02',
-    title: 'Pantau Proses',
-    description:
-      'Pantau perkembangan tindak lanjut dan status penanganan laporan secara transparan dan berkala.',
-  },
-  {
-    icon: CheckCircle2,
-    tone: 'service-green',
-    number: '03',
-    title: 'Penyelesaian',
-    description:
-      'Lihat hasil tindak lanjut dan klarifikasi resmi dari petugas Dinas terkait di Kota Depok.',
-  },
-];
-
-const STEPS = [
-  {
-    icon: Users,
-    number: '01',
-    title: 'Buat Akun',
-    description: 'Daftarkan dan masuk ke akun masyarakat terlebih dahulu.',
-  },
-  {
-    icon: FileText,
-    number: '02',
-    title: 'Kirim Pengaduan',
-    description: 'Isi judul, kategori, tanggal, lokasi, dan uraian laporan.',
-  },
-  {
+    id: "infrastruktur",
+    number: "01",
+    variant: "service-red",
     icon: Building2,
-    number: '03',
-    title: 'Proses Dinas',
-    description: 'Pengaduan diteruskan kepada Dinas terkait untuk ditindaklanjuti.',
+    title: "Infrastruktur & Fasilitas Publik",
+    description:
+      "Laporkan jalan rusak, drainase tersumbat, penerangan jalan mati, atau fasilitas umum yang membutuhkan perbaikan.",
+    actionLabel: "Buat Aduan Infrastruktur",
   },
   {
-    icon: CheckCircle2,
-    number: '04',
-    title: 'Pantau Hasil',
-    description: 'Lihat perkembangan status hingga laporan dinyatakan selesai.',
+    id: "layanan",
+    number: "02",
+    variant: "service-blue",
+    icon: ClipboardCheck,
+    title: "Pelayanan & Administrasi",
+    description:
+      "Sampaikan kendala alur layanan, transparansi informasi, maupun kebutuhan tindak lanjut perangkat daerah.",
+    actionLabel: "Pantau Alur Layanan",
+  },
+  {
+    id: "lingkungan",
+    number: "03",
+    variant: "service-green",
+    icon: ShieldCheck,
+    title: "Ketertiban & Lingkungan",
+    description:
+      "Dokumentasikan titik rawan kebersihan, penumpukan sampah, atau gangguan ketertiban agar cepat ditangani.",
+    actionLabel: "Laporkan Kondisi Lingkungan",
   },
 ];
 
-const NAV_ITEMS = [
-  { label: 'Beranda', id: 'beranda' },
-  { label: 'Layanan', id: 'layanan' },
-  { label: 'Alur Pengaduan', id: 'alur' },
-  { label: 'Tentang', id: 'tentang' },
+const WORKFLOW = [
+  {
+    number: "01",
+    icon: FileText,
+    title: "Kirim Pengaduan",
+    description: "Isi rincian lokasi, kategori, dan bukti foto secara ringkas.",
+  },
+  {
+    number: "02",
+    icon: Search,
+    title: "Verifikasi Data",
+    description: "Admin memvalidasi laporan dan meneruskan ke unit terkait.",
+  },
+  {
+    number: "03",
+    icon: Clock,
+    title: "Proses Tindak Lanjut",
+    description: "Status penanganan diperbarui bertahap hingga selesai di lapangan.",
+  },
+  {
+    number: "04",
+    icon: CheckCircle2,
+    title: "Selesai & Terarsip",
+    description: "Hasil penanganan tercatat sebagai riwayat evaluasi layanan.",
+  },
 ];
 
-export default function PublicHomeView({ onViewChange }) {
-  const navigate = useNavigate();
+export default function PublicHomeView({
+  onOpenLogin,
+  onOpenRegister,
+  onNavigateSection,
+  logoSrc = "/logo-depok-lapor.png",
+  heroBgSrc = "/hero-depok.jpg",
+  aboutImgSrc = "/diskominfo-depok.jpg",
+}) {
+  const [activeNav, setActiveNav] = useState("beranda");
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
+  const [isFooterVisible, setIsFooterVisible] = useState(false);
 
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('beranda');
-  const [darkMode, setDarkMode] = useState(() => {
-    try {
-      return localStorage.getItem('sipengmas-theme') === 'dark';
-    } catch {
-      return false;
-    }
-  });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('sipengmas-theme', darkMode ? 'dark' : 'light');
-    } catch {
-      // Abaikan jika storage tidak tersedia
-    }
-  }, [darkMode]);
+  const footerRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollY = window.scrollY;
-      setScrolled(scrollY > 30);
-
-      const offset = scrollY + 140;
-      let current = 'beranda';
-
-      for (const item of NAV_ITEMS) {
-        const el = document.getElementById(item.id);
-        if (el && el.offsetTop <= offset) {
-          current = item.id;
-        }
-      }
-
-      setActiveSection(current);
+      setIsScrolled(window.scrollY > 24);
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toggleTheme = () => {
-    setDarkMode((prev) => !prev);
-  };
+  useEffect(() => {
+    const target = footerRef.current;
+    if (!target) return;
 
-  const handleLogin = () => {
-    setMobileMenu(false);
-    if (typeof onViewChange === 'function') {
-      onViewChange('auth-login');
-    }
-    navigate('/login');
-  };
-
-  const handleDashboardMasyarakat = ({ openForm = false } = {}) => {
-    setMobileMenu(false);
-    if (typeof onViewChange === 'function') {
-      onViewChange(openForm ? 'buat-pengaduan' : 'user-dash');
-    }
-    navigate('/masyarakat/dashboard', {
-      state: { openForm },
-    });
-  };
-
-  const handleSection = (section) => {
-    setMobileMenu(false);
-    setActiveSection(section);
-
-    if (window.location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        document.getElementById(section)?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
-      }, 300);
+    if (typeof IntersectionObserver === "undefined") {
+      setIsFooterVisible(true);
       return;
     }
 
-    document.getElementById(section)?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsFooterVisible(true);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
+  const handleScrollTo = (sectionId) => {
+    setActiveNav(sectionId);
+    setIsMobileMenuOpen(false);
+
+    if (typeof onNavigateSection === "function") {
+      onNavigateSection(sectionId);
+    }
+
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const handleLoginClick = () => {
+    setIsMobileMenuOpen(false);
+    if (typeof onOpenLogin === "function") {
+      onOpenLogin();
+    }
+  };
+
+  const handleRegisterClick = () => {
+    setIsMobileMenuOpen(false);
+    if (typeof onOpenRegister === "function") {
+      onOpenRegister();
+    }
   };
 
   return (
-    <div className={`public-home ${darkMode ? 'theme-dark' : 'theme-light'}`}>
+    <div className={`public-home ${isDarkTheme ? "theme-dark" : ""}`}>
       {/* NAVBAR */}
-      <header className={`public-navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
+      <header className={`public-navbar ${isScrolled ? "navbar-scrolled" : ""}`}>
         <div className="navbar-container">
           <button
             type="button"
             className="brand"
-            onClick={() => handleSection('beranda')}
+            onClick={() => handleScrollTo("beranda")}
           >
             <span className="brand-logo">
-              <img src={LOGO_DEPOK} alt="Logo Kota Depok" />
+              <img src={logoSrc} alt="Logo Depok Lapor / SI-PENGMAS" />
             </span>
             <span className="brand-text">
-              <strong>SI-PENGMAS</strong>
-              <span>Sistem Informasi Pengaduan Masyarakat</span>
+              <strong>DEPOK LAPOR</strong>
+              <span>SI-PENGMAS · Diskominfo Kota Depok</span>
             </span>
           </button>
 
           <nav className="desktop-nav" aria-label="Navigasi Utama">
-            {NAV_ITEMS.map((item) => (
+            {[
+              { id: "beranda", label: "Beranda" },
+              { id: "layanan", label: "Layanan" },
+              { id: "alur", label: "Alur Proses" },
+              { id: "tentang", label: "Tentang" },
+            ].map((item) => (
               <button
                 key={item.id}
                 type="button"
-                className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
-                onClick={() => handleSection(item.id)}
+                className={`nav-link ${activeNav === item.id ? "active" : ""}`}
+                onClick={() => handleScrollTo(item.id)}
               >
                 {item.label}
               </button>
@@ -208,163 +198,159 @@ export default function PublicHomeView({ onViewChange }) {
             <button
               type="button"
               className="theme-toggle"
-              onClick={toggleTheme}
-              aria-label={darkMode ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
-              title={darkMode ? 'Mode Terang' : 'Mode Gelap'}
+              onClick={() => setIsDarkTheme((prev) => !prev)}
+              aria-label="Ganti tema gelap atau terang"
             >
-              {darkMode ? <Sun size={16} /> : <Moon size={16} />}
-              <span>{darkMode ? 'Terang' : 'Gelap'}</span>
+              {isDarkTheme ? <Sun size={15} /> : <Moon size={15} />}
+              <span>{isDarkTheme ? "Terang" : "Gelap"}</span>
             </button>
-
-            <button
-              type="button"
-              className="btn-login"
-              onClick={() => handleDashboardMasyarakat({ openForm: false })}
-            >
-              <LayoutDashboard size={15} />
-              <span>Dashboard</span>
+            <button type="button" className="btn-login" onClick={handleLoginClick}>
+              <LogIn size={15} />
+              <span>Masuk</span>
             </button>
-
             <button
               type="button"
               className="btn-register"
-              onClick={handleLogin}
+              onClick={handleRegisterClick}
             >
-              <LogIn size={15} />
-              <span>Masuk</span>
+              <UserPlus size={15} />
+              <span>Daftar</span>
             </button>
           </div>
 
           <button
             type="button"
             className="mobile-menu-button"
-            onClick={() => setMobileMenu((prev) => !prev)}
-            aria-label={mobileMenu ? 'Tutup menu' : 'Buka menu'}
-            aria-expanded={mobileMenu}
+            aria-label="Buka menu navigasi"
+            aria-expanded={isMobileMenuOpen}
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
           >
-            {mobileMenu ? <X size={20} /> : <Menu size={20} />}
+            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
 
-        {mobileMenu && (
-          <div className="mobile-menu">
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={activeSection === item.id ? 'active' : ''}
-                onClick={() => handleSection(item.id)}
-              >
-                {item.label}
-              </button>
-            ))}
+        {isMobileMenuOpen && (
+          <div className="mobile-menu" role="menu">
+            <button
+              type="button"
+              className={activeNav === "beranda" ? "active" : ""}
+              onClick={() => handleScrollTo("beranda")}
+            >
+              Beranda
+            </button>
+            <button
+              type="button"
+              className={activeNav === "layanan" ? "active" : ""}
+              onClick={() => handleScrollTo("layanan")}
+            >
+              Layanan
+            </button>
+            <button
+              type="button"
+              className={activeNav === "alur" ? "active" : ""}
+              onClick={() => handleScrollTo("alur")}
+            >
+              Alur Proses
+            </button>
+            <button
+              type="button"
+              className={activeNav === "tentang" ? "active" : ""}
+              onClick={() => handleScrollTo("tentang")}
+            >
+              Tentang
+            </button>
 
             <div className="mobile-menu-divider" />
 
             <button
               type="button"
               className="mobile-theme-toggle"
-              onClick={() => {
-                toggleTheme();
-                setMobileMenu(false);
-              }}
+              onClick={() => setIsDarkTheme((prev) => !prev)}
             >
-              {darkMode ? <Sun size={16} /> : <Moon size={16} />}
-              <span>{darkMode ? 'Mode Terang' : 'Mode Gelap'}</span>
+              {isDarkTheme ? <Sun size={16} /> : <Moon size={16} />}
+              <span>{isDarkTheme ? "Mode Terang" : "Mode Gelap"}</span>
             </button>
-
             <button
               type="button"
               className="mobile-login"
-              onClick={() => handleDashboardMasyarakat({ openForm: false })}
+              onClick={handleLoginClick}
             >
-              <LayoutDashboard size={16} />
-              <span>Dashboard Masyarakat</span>
+              Masuk
             </button>
-
             <button
               type="button"
               className="mobile-register"
-              onClick={handleLogin}
+              onClick={handleRegisterClick}
             >
-              <LogIn size={16} />
-              <span>Masuk Akun</span>
+              Daftar Akun
             </button>
           </div>
         )}
       </header>
 
-      {/* HERO SECTION */}
+      {/* HERO */}
       <section id="beranda" className="hero-section">
         <div
           className="hero-background"
-          style={{ backgroundImage: `url(${BALAI_KOTA})` }}
-          aria-hidden="true"
+          style={{ backgroundImage: `url(${heroBgSrc})` }}
         />
-        <div className="hero-overlay" aria-hidden="true" />
+        <div className="hero-overlay" />
 
         <div className="hero-container">
           <div className="hero-content">
             <div className="hero-badge">
               <span className="hero-badge-dot" />
-              <span>PEMERINTAH KOTA DEPOK • DISKOMINFO</span>
+              <span>Sistem Informasi Pengaduan Masyarakat Kota Depok</span>
             </div>
 
             <h1>
-              Suara Anda,
-              <br />
-              <span>Perubahan Untuk Depok</span>
+              Sampaikan Aspirasi, <span>Kawal Perubahan</span> Kota
             </h1>
 
             <p>
-              Sampaikan aspirasi, laporan, dan pengaduan Anda untuk mewujudkan
-              Kota Depok yang lebih baik. Pantau proses tindak lanjut secara
-              mudah, cepat, dan transparan.
+              SI-PENGMAS memudahkan warga Kota Depok mengirim laporan layanan
+              publik, melacak status verifikasi, dan memantau tindak lanjut secara
+              terstruktur dalam satu portal.
             </p>
 
             <div className="hero-actions">
               <button
                 type="button"
                 className="hero-primary"
-                onClick={() => handleDashboardMasyarakat({ openForm: true })}
+                onClick={handleRegisterClick}
               >
-                <span>Buat Pengaduan</span>
-                <ArrowRight size={17} />
+                <span>Ajukan Pengaduan</span>
+                <ArrowRight size={16} />
               </button>
-
               <button
                 type="button"
                 className="hero-secondary"
-                onClick={() => handleDashboardMasyarakat({ openForm: false })}
+                onClick={() => handleScrollTo("alur")}
               >
-                <span>Buka Dashboard Masyarakat</span>
+                <span>Lihat Alur Proses</span>
               </button>
             </div>
 
             <div className="hero-trust">
               <div className="trust-item">
-                <ShieldCheck size={15} />
-                <span>Terintegrasi Dinas Terkait</span>
+                <CheckCircle2 size={15} />
+                <span>Pelacakan Status Real-Time</span>
               </div>
               <div className="trust-item">
-                <Clock size={15} />
-                <span>Pemantauan Status Real-Time</span>
-              </div>
-              <div className="trust-item">
-                <MapPin size={15} />
-                <span>Layanan Wilayah Kota Depok</span>
+                <CheckCircle2 size={15} />
+                <span>Arsip Laporan Terdokumentasi</span>
               </div>
             </div>
           </div>
 
           <div className="hero-info-card">
             <div className="hero-card-icon">
-              <Building2 size={22} />
+              <ShieldCheck size={22} />
             </div>
             <div>
-              <span>PUSAT LAYANAN</span>
-              <strong>Balai Kota Depok</strong>
-              <small>SI-PENGMAS • Depok Lapor</small>
+              <span>Layanan Terintegrasi</span>
+              <strong>SI-PENGMAS</strong>
+              <small>Kota Depok · Jawa Barat</small>
             </div>
           </div>
         </div>
@@ -372,43 +358,43 @@ export default function PublicHomeView({ onViewChange }) {
         <button
           type="button"
           className="scroll-down"
-          onClick={() => handleSection('layanan')}
-          aria-label="Gulir ke bagian layanan"
+          aria-label="Gulir ke informasi layanan"
+          onClick={() => handleScrollTo("layanan")}
         >
-          <ChevronDown size={18} />
+          <ArrowDown size={17} />
         </button>
       </section>
 
       {/* QUICK INFO */}
-      <section className="quick-info-section" aria-label="Informasi Singkat">
+      <section className="quick-info-section" aria-label="Ringkasan Layanan">
         <div className="quick-info-container">
           <div className="quick-info-card">
             <div className="quick-icon red">
-              <Users size={20} />
+              <FileText size={20} />
             </div>
             <div>
-              <strong>Masyarakat</strong>
-              <span>Partisipasi aktif warga Kota Depok</span>
+              <strong>Pelaporan Cepat</strong>
+              <span>Unggah lokasi & bukti langsung dari browser</span>
             </div>
           </div>
 
           <div className="quick-info-card">
             <div className="quick-icon blue">
-              <FileText size={20} />
+              <Search size={20} />
             </div>
             <div>
-              <strong>Pengaduan</strong>
-              <span>Pelaporan terstruktur secara online</span>
+              <strong>Transparan</strong>
+              <span>Riwayat verifikasi & disposisi jelas</span>
             </div>
           </div>
 
           <div className="quick-info-card">
             <div className="quick-icon green">
-              <Clock size={20} />
+              <CheckCircle2 size={20} />
             </div>
             <div>
-              <strong>Transparan</strong>
-              <span>Pantau perkembangan tiap tahap</span>
+              <strong>Terukur</strong>
+              <span>Mendukung evaluasi kualitas pelayanan publik</span>
             </div>
           </div>
         </div>
@@ -418,36 +404,36 @@ export default function PublicHomeView({ onViewChange }) {
       <section id="layanan" className="section layanan-section">
         <div className="section-container">
           <div className="section-heading">
-            <span className="section-label">LAYANAN KAMI</span>
+            <span className="section-label">KATEGORI LAYANAN</span>
             <h2>
-              Layanan <span>Pengaduan Masyarakat</span>
+              Fokus Pengaduan <span>Warga Depok</span>
             </h2>
             <p>
-              Gunakan layanan Depok Lapor untuk menyampaikan permasalahan dan
-              aspirasi publik secara resmi dan terpantau.
+              Pilih kategori yang paling sesuai agar laporan dapat diarahkan ke
+              unit penanganan yang tepat.
             </p>
           </div>
 
           <div className="service-grid">
             {SERVICES.map((service) => {
-              const Icon = service.icon;
+              const IconComponent = service.icon;
               return (
                 <article
-                  key={service.title}
-                  className={`service-card ${service.tone}`}
+                  key={service.id}
+                  className={`service-card ${service.variant}`}
                 >
-                  <div className="service-icon">
-                    <Icon size={23} />
-                  </div>
                   <span className="service-number">{service.number}</span>
+                  <div className="service-icon">
+                    <IconComponent size={24} />
+                  </div>
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
                   <button
                     type="button"
                     className="service-link"
-                    onClick={() => handleDashboardMasyarakat({ openForm: false })}
+                    onClick={handleLoginClick}
                   >
-                    <span>Mulai Layanan</span>
+                    <span>{service.actionLabel}</span>
                     <ArrowRight size={14} />
                   </button>
                 </article>
@@ -457,34 +443,34 @@ export default function PublicHomeView({ onViewChange }) {
         </div>
       </section>
 
-      {/* ALUR PENGADUAN */}
+      {/* ALUR */}
       <section id="alur" className="section workflow-section">
         <div className="section-container">
           <div className="section-heading center">
-            <span className="section-label">ALUR PENGADUAN</span>
+            <span className="section-label">ALUR PENANGANAN</span>
             <h2>
-              Cara Menggunakan <span>Depok Lapor</span>
+              Empat Tahap <span>Tindak Lanjut</span>
             </h2>
             <p>
-              Empat langkah mudah untuk menyampaikan pengaduan hingga memperoleh
-              tindak lanjut.
+              Setiap laporan diproses secara bertahap mulai dari pengiriman
+              hingga pengarsipan hasil.
             </p>
           </div>
 
           <div className="workflow-grid">
-            {STEPS.map((step, index) => {
-              const Icon = step.icon;
+            {WORKFLOW.map((step, index) => {
+              const IconComponent = step.icon;
               return (
                 <div key={step.number} className="workflow-item">
                   <div className="workflow-number">{step.number}</div>
                   <div className="workflow-icon">
-                    <Icon size={24} />
+                    <IconComponent size={24} />
                   </div>
-                  {index < STEPS.length - 1 && (
-                    <div className="workflow-line" aria-hidden="true" />
-                  )}
                   <h3>{step.title}</h3>
                   <p>{step.description}</p>
+                  {index < WORKFLOW.length - 1 && (
+                    <span className="workflow-line" aria-hidden="true" />
+                  )}
                 </div>
               );
             })}
@@ -492,31 +478,31 @@ export default function PublicHomeView({ onViewChange }) {
         </div>
       </section>
 
-      {/* CTA SECTION */}
+      {/* CTA */}
       <section className="cta-section">
         <div className="cta-container">
           <div className="cta-content">
-            <span className="cta-label">SIAP MENYAMPAIKAN ASPIRASI?</span>
-            <h2>Laporkan Kendala Lingkungan &amp; Layanan</h2>
+            <span className="cta-label">MULAI SEKARANG</span>
+            <h2>Punya Laporan di Lingkungan Sekitar?</h2>
             <p>
-              Setiap laporan membantu pemerintah daerah merespons kebutuhan warga
-              dengan lebih tepat sasaran dan terukur.
+              Masuk atau daftar akun untuk mengirim aduan baru dan memantau
+              perkembangannya kapan saja.
             </p>
             <button
               type="button"
               className="cta-button"
-              onClick={() => handleDashboardMasyarakat({ openForm: true })}
+              onClick={handleRegisterClick}
             >
-              <span>Ajukan Pengaduan Sekarang</span>
-              <ArrowRight size={17} />
+              <span>Daftar & Buat Laporan</span>
+              <ArrowRight size={16} />
             </button>
           </div>
 
           <div className="cta-decoration" aria-hidden="true">
-            <div className="cta-circle circle-one" />
-            <div className="cta-circle circle-two" />
+            <span className="cta-circle circle-one" />
+            <span className="cta-circle circle-two" />
             <div className="cta-icon">
-              <Sparkles size={34} />
+              <ClipboardCheck size={34} />
             </div>
           </div>
         </div>
@@ -528,15 +514,15 @@ export default function PublicHomeView({ onViewChange }) {
           <div className="about-grid">
             <div className="about-image-wrapper">
               <img
-                src={BALAI_KOTA}
-                alt="Gedung Balai Kota Depok"
+                src={aboutImgSrc}
+                alt="Diskominfo Kota Depok"
                 className="about-image"
               />
               <div className="about-image-overlay">
-                <MapPin size={18} />
+                <Building2 size={20} />
                 <div>
-                  <strong>Balai Kota Depok</strong>
-                  <span>Pusat Koordinasi Pelayanan &amp; Aspirasi Warga</span>
+                  <strong>Dinas Komunikasi dan Informatika</strong>
+                  <span>Pemerintah Kota Depok</span>
                 </div>
               </div>
             </div>
@@ -544,33 +530,36 @@ export default function PublicHomeView({ onViewChange }) {
             <div className="about-content">
               <span className="section-label">TENTANG APLIKASI</span>
               <h2>
-                Tentang <span>Depok Lapor</span>
+                Jembatan Komunikasi <span>Warga & Instansi</span>
               </h2>
               <p>
-                Depok Lapor (SI-PENGMAS) merupakan sistem informasi pengaduan
-                masyarakat untuk membantu warga Kota Depok menyampaikan laporan,
-                memantau proses penanganan, dan melihat hasil tindak lanjut dari
-                perangkat daerah terkait.
+                SI-PENGMAS dirancang untuk menyederhanakan pencatatan,
+                pemantauan, dan pelaporan tindak lanjut pengaduan masyarakat di
+                lingkungan Kota Depok.
               </p>
 
               <div className="about-features">
                 <div className="about-feature">
                   <div className="about-feature-icon">
-                    <ClipboardList size={17} />
+                    <ShieldCheck size={18} />
                   </div>
                   <div>
-                    <strong>Pencatatan Terpusat</strong>
-                    <span>Setiap pengaduan terdokumentasi rapi beserta lokasi dan statusnya.</span>
+                    <strong>Struktur Data Terkelola</strong>
+                    <span>
+                      Memudahkan rekap status aduan berdasarkan kategori dan
+                      waktu.
+                    </span>
                   </div>
                 </div>
-
                 <div className="about-feature">
                   <div className="about-feature-icon">
-                    <ShieldCheck size={17} />
+                    <Clock size={18} />
                   </div>
                   <div>
-                    <strong>Transparansi Tindak Lanjut</strong>
-                    <span>Warga dapat memantau progres penanganan tanpa prosedur berbelit.</span>
+                    <strong>Akses Responsif</strong>
+                    <span>
+                      Nyaman dibuka dari perangkat desktop maupun ponsel.
+                    </span>
                   </div>
                 </div>
               </div>
@@ -578,10 +567,10 @@ export default function PublicHomeView({ onViewChange }) {
               <button
                 type="button"
                 className="about-button"
-                onClick={() => handleDashboardMasyarakat({ openForm: false })}
+                onClick={handleLoginClick}
               >
-                <span>Masuk ke Dashboard Masyarakat</span>
-                <ArrowRight size={16} />
+                <span>Masuk ke Portal</span>
+                <ArrowRight size={15} />
               </button>
             </div>
           </div>
@@ -589,20 +578,19 @@ export default function PublicHomeView({ onViewChange }) {
       </section>
 
       {/* FOOTER */}
-      <footer className="public-footer">
+      <footer
+        ref={footerRef}
+        className={`public-footer ${isFooterVisible ? "is-visible" : ""}`}
+      >
         <div className="footer-container">
           <div className="footer-main">
             <div className="footer-brand">
               <div className="footer-brand-icon">
-                <img
-                  src={LOGO_DEPOK}
-                  alt="Logo Kota Depok"
-                  style={{ width: 28, height: 28, objectFit: 'contain' }}
-                />
+                <Building2 size={20} />
               </div>
               <div>
-                <strong>SI-PENGMAS</strong>
-                <span>Sistem Informasi Pengaduan Masyarakat Kota Depok</span>
+                <strong>DEPOK LAPOR · SI-PENGMAS</strong>
+                <span>Sistem Informasi Pengaduan Masyarakat</span>
               </div>
             </div>
 
@@ -613,21 +601,20 @@ export default function PublicHomeView({ onViewChange }) {
           </div>
 
           <div className="footer-bottom">
-            <span>
-              © {new Date().getFullYear()} SI-PENGMAS by Diskominfo KOTA DEPOK.
-              All rights reserved.
-            </span>
-
+            <span>© 2026 SI-PENGMAS · Diskominfo Kota Depok</span>
             <div className="footer-links">
-              {NAV_ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleSection(item.id)}
-                >
-                  {item.label}
-                </button>
-              ))}
+              <button type="button" onClick={() => handleScrollTo("beranda")}>
+                Beranda
+              </button>
+              <button type="button" onClick={() => handleScrollTo("layanan")}>
+                Layanan
+              </button>
+              <button type="button" onClick={() => handleScrollTo("alur")}>
+                Alur Proses
+              </button>
+              <button type="button" onClick={() => handleScrollTo("tentang")}>
+                Tentang
+              </button>
             </div>
           </div>
         </div>
