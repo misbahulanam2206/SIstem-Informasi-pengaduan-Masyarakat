@@ -1,7 +1,7 @@
 /* =========================================================
    DEPOK LAPOR / SI-PENGMAS
    PublicHomeView.css — layout responsif + tema biru tua penuh
-   Ganti SELURUH isi PublicHomeView.css dengan file ini.
+   + Animasi Footer lengkap
    ========================================================= */
 
 /* Semua aturan dibatasi ke landing page agar tidak merusak dashboard lain. */
@@ -664,11 +664,48 @@
 .public-home .about-button:hover { background: linear-gradient(135deg, #030d1a, #071f3d); transform: translateY(-1px); }
 
 /* FOOTER */
-.public-home .public-footer { padding: 38px 0 24px; background: #041122; border-top: 1px solid #102b4d; color: #ffffff; }
+.public-home .public-footer {
+  position: relative;
+  overflow: hidden;
+  padding: 38px 0 24px;
+  background: #041122;
+  border-top: 1px solid #102b4d;
+  color: #ffffff;
+  animation: footerFadeUp 0.6s ease-out both;
+}
+
+/* Garis aksen biru bergerak di tepi atas footer */
+.public-home .public-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #2563eb, #60a5fa, #2563eb, transparent);
+  background-size: 200% 100%;
+  animation: footerLineFlow 6s ease-in-out infinite;
+}
+
 .public-home .footer-container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
 .public-home .footer-main { padding-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #102b4d; }
 .public-home .footer-brand { min-width: 0; display: flex; align-items: center; gap: 11px; }
-.public-home .footer-brand-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 11px; background: rgba(16, 59, 112, 0.5); color: #60a5fa; }
+.public-home .footer-brand-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(16, 59, 112, 0.5);
+  color: #60a5fa;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+.public-home .footer-brand:hover .footer-brand-icon {
+  transform: translateY(-2px) scale(1.06);
+  background: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
 .public-home .footer-brand > div:last-child { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .public-home .footer-brand strong { color: #ffffff; font-size: 14px; font-weight: 800; }
 .public-home .footer-brand span { color: #b8cbe2; font-size: 10.5px; }
@@ -677,8 +714,51 @@
 .public-home .footer-bottom { padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .public-home .footer-bottom > span { color: #b8cbe2; font-size: 10.5px; }
 .public-home .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; }
-.public-home .footer-links button { padding: 0; border: 0; background: transparent; color: #d5e4f5; font-size: 10.5px; font-weight: 600; }
-.public-home .footer-links button:hover { color: #ffffff; }
+.public-home .footer-links button {
+  position: relative;
+  padding: 0 0 2px;
+  border: 0;
+  background: transparent;
+  color: #d5e4f5;
+  font-size: 10.5px;
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.public-home .footer-links button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1.5px;
+  background: #60a5fa;
+  transition: width 0.25s ease;
+}
+.public-home .footer-links button:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.public-home .footer-links button:hover::after {
+  width: 100%;
+}
+
+/* ANIMASI KEYFRAMES FOOTER */
+@keyframes footerFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes footerLineFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
 
 /* DARK MODE */
 .public-home.theme-dark {
@@ -862,9 +942,34 @@
   .public-home .quick-info-container,
   .public-home .service-grid,
   .public-home .workflow-grid,
-  .public-home .about-grid { grid-template-columns: 1fr; }
-  .public-home .workflow-line { display: none; }
-  .public-home .cta-container { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
+  .public-home .about-grid,
+  .public-home .cta-container {
+    grid-template-columns: minmax(0, 1fr);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .public-home .workflow-line {
+    display: none;
+  }
+  .public-home .about-image-wrapper,
+  .public-home .about-image {
+    min-height: 260px;
+    height: 260px;
+  }
+  .public-home .cta-decoration {
+    display: none;
+  }
   .public-home .footer-main,
-  .public-home .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .public-home .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* AKSESIBILITAS: HORMATI PREFERENSI REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .public-home .public-footer,
+  .public-home .public-footer::before {
+    animation: none;
+  }
 }
