@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Menu,
@@ -91,7 +91,6 @@ export default function PublicHomeView({ onViewChange }) {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('beranda');
-  const [footerVisible, setFooterVisible] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
     try {
       return localStorage.getItem('sipengmas-theme') === 'dark';
@@ -99,8 +98,6 @@ export default function PublicHomeView({ onViewChange }) {
       return false;
     }
   });
-
-  const footerRef = useRef(null);
 
   useEffect(() => {
     try {
@@ -130,29 +127,6 @@ export default function PublicHomeView({ onViewChange }) {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const target = footerRef.current;
-    if (!target) return;
-
-    if (typeof IntersectionObserver === 'undefined') {
-      setFooterVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setFooterVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(target);
-    return () => observer.disconnect();
   }, []);
 
   const toggleTheme = () => {
@@ -615,10 +589,7 @@ export default function PublicHomeView({ onViewChange }) {
       </section>
 
       {/* FOOTER */}
-      <footer
-        ref={footerRef}
-        className={`public-footer${footerVisible ? ' is-visible' : ''}`}
-      >
+      <footer className="public-footer">
         <div className="footer-container">
           <div className="footer-main">
             <div className="footer-brand">
